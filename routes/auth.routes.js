@@ -11,7 +11,12 @@ const passport = require('../strategies/github.strategy');
 
 // Registro de usuario nuevo
 // POST /api/auth/register
-router.post('/register', authController.register);
+router.post(
+    '/register',
+    authMiddleware.verificarToken,         // 1. revisa el token y pone req.usuario
+    authMiddleware.verificarRol('admin'),  // 2. deja pasar solo si el rol es admin
+    authController.register                // 3. crea el usuario
+);
 
 // Login con usuario y password
 // POST /api/auth/login
